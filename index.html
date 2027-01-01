@@ -175,6 +175,9 @@ dialog :focus-visible{outline-color:var(--violett)}
 .alslink{border:0;background:none;padding:8px 0;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media(max-width:720px){#gruss{padding-right:92px}.links i{font-size:1.500rem}}
 .kunst{z-index:2}.suche{z-index:3}#gruss,.tag{pointer-events:none}
+#stat{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;background:#fff;color:#14163a;border-radius:20px;padding:18px;box-shadow:0 18px 44px rgba(10,8,50,.5)}
+#stat[hidden]{display:none}#stat b{font-size:1.1rem}#stat p{margin:6px 0 14px;font-size:.95rem;line-height:1.45}#stat a{color:#5b3df0}#stat div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#stat button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px;background:#e4e2f8;color:#14163a;cursor:pointer}#stat button:focus-visible{outline:3px solid #5b3df0;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -226,7 +229,7 @@ dialog :focus-visible{outline-color:var(--violett)}
   <a class="zurueck" href="#start">Zurück zur Startseite</a>
   <h1>Datenschutz</h1>
   <h2>Kurz gesagt</h2>
-  <p>Das Portal hat keine Anmeldung, keine Werbung und keine Besucherauswertung. Es setzt keine Cookies. Nur im Spiel Klötzchenland gibt es eine Besucherstatistik, und die startet erst, wenn du zustimmst. Schriften und Bilder liegen in der Seite selbst und werden nicht von fremden Servern geladen.</p>
+  <p>Das Portal hat keine Anmeldung und keine Werbung. Eine Besucherstatistik mit Cookies startet erst, wenn du zustimmst. Schriften und Bilder liegen in der Seite selbst und werden nicht von fremden Servern geladen.</p>
   <h2>Verantwortlich</h2>
   <p><span data-b="name"></span><span data-zeile="strasse"><br><span data-b="strasse"></span></span><span data-zeile="ort"><br><span data-b="ort"></span></span><span data-zeile="land"><br><span data-b="land"></span></span><br>E-Mail: <span data-b="email"></span></p>
   <h2>Aufruf der Seite (Hosting)</h2>
@@ -238,9 +241,9 @@ dialog :focus-visible{outline-color:var(--violett)}
   <p>Passt du die Kacheln bei „Schnell zu“ an, speichert die Seite deine Auswahl nur im Browser deines Geräts. Wir bekommen sie nicht zu sehen. Die Speicherung ist für diese Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Mit „Alles zurücksetzen“ entfernst du deine Änderungen wieder.</p>
   <h2>Spielstände in Klötzchenland</h2>
   <p>Das Spiel speichert Spielstand und Einstellungen nur im Browser deines Geräts, damit du später weiterspielen kannst. Diese Speicherung ist für die gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst die Daten, indem du im Browser die Websitedaten dieser Seite löschst.</p>
-  <h2>Besucherstatistik in Klötzchenland</h2>
-  <p>Stimmst du im Spiel zu, laden wir den Google Tag Manager und Google Analytics der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. So sehen wir, wie oft und wie das Spiel genutzt wird. Google setzt dafür Cookies, die bis zu zwei Jahre gespeichert bleiben, und verarbeitet zum Beispiel deine IP-Adresse, Angaben zu Gerät und Browser und die aufgerufene Seite. Werbefunktionen haben wir ausgeschaltet. Ohne deine Zustimmung wird nichts von Google geladen.</p>
-  <p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO, § 25 Abs. 1 TDDDG). Du widerrufst sie jederzeit im Spiel unter „Menü“, „Statistik“. Bist du unter 16, müssen deine Eltern zustimmen. Mehr dazu steht in der <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.</p>
+  <h2>Besucherstatistik</h2>
+  <p>Stimmst du auf dieser Seite oder in Klötzchenland zu, laden wir den Google Tag Manager und Google Analytics der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. So sehen wir, wie oft und wie Seite und Spiele genutzt werden. Google setzt dafür Cookies, die bis zu zwei Jahre gespeichert bleiben, und verarbeitet zum Beispiel deine IP-Adresse, Angaben zu Gerät und Browser und die aufgerufene Seite. Werbefunktionen haben wir ausgeschaltet. Ohne deine Zustimmung wird nichts von Google geladen.</p>
+  <p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO, § 25 Abs. 1 TDDDG). Du widerrufst sie jederzeit ganz unten auf dieser Seite oder im Spiel unter „Menü“, jeweils mit „Statistik“. Bist du unter 16, müssen deine Eltern zustimmen. Mehr dazu steht in der <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.</p>
   <div id="mehrspieler">
   <h2>Klötzchenland zu zweit</h2>
   <p>Wenn du mit einer zweiten Person spielst, vermittelt ein Server bei Render (Render Services, Inc., USA) die Verbindung. Dabei werden deine IP-Adresse, der Einladungscode und Spieldaten verarbeitet. Je nach Verbindung können beide Geräte direkt miteinander kommunizieren. Dann ist deine IP-Adresse für das Gerät der anderen Person sichtbar.</p>
@@ -276,6 +279,8 @@ dialog :focus-visible{outline-color:var(--violett)}
   <div class="reihe"><button class="haupt" type="button" data-zu>Verstanden</button></div>
 </dialog>
 <footer><div class="rahmen"><a class="marke" href="#start"><svg viewBox="0 0 80 77" aria-hidden="true"><use href="#zeichen"/></svg><span>Die<br>Helfer</span></a><div id="fuss"></div></div></footer>
+
+<div id="stat" role="dialog" aria-labelledby="statT" hidden><b id="statT">Dürfen wir Besuche zählen?</b><p>Mit Google Analytics sehen wir, wie oft diese Seite und unsere Spiele geöffnet werden. Dabei setzt Google Cookies und bekommt Daten wie deine IP-Adresse. Alles geht auch mit Nein. Bist du unter 16, frag bitte deine Eltern. Ändern kannst du das jederzeit ganz unten auf der Seite. <a href="#datenschutz">Datenschutz</a></p><div><button type="button" id="statN">Nein</button><button type="button" id="statJ">Ja</button></div></div>
 
 <script>
 /* =====================================================================
@@ -500,6 +505,30 @@ addEventListener("beforeinstallprompt", e => { e.preventDefault(); einbau = e; }
 addEventListener("appinstalled", () => alsApp.remove());
 alsApp.onclick = async () => { if (einbau) { const e = einbau; einbau = null; await e.prompt(); } else $("appdialog").showModal(); };
 if (!matchMedia("(display-mode: standalone)").matches && !navigator.standalone) $("fuss").append(alsApp);
+
+/* ---------- Besucherstatistik (Google Tag Manager): lädt erst nach einem Ja ---------- */
+if (/(^|\.)diehelfer\.xyz$/.test(location.hostname)) {
+  const lies = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const knopf = el("button", { type: "button", className: "alslink" }); let lief = false;
+  const stand = () => lies("klw_stat") === "nein" ? "nein" : lies("dh_stat");
+  const zeig = () => { knopf.textContent = "Statistik: " + (stand() === "ja" ? "an" : "aus"); };
+  const laden = () => {
+    if (lief) return; lief = true;
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    document.head.append(el("script", { async: true, src: "https://www.googletagmanager.com/gtm.js?id=GTM-N2VBN7XM" }));
+  };
+  const wahl = w => {
+    try { localStorage.setItem("dh_stat", w); localStorage.setItem("klw_stat", w); } catch (e) {}
+    $("stat").hidden = true; zeig(); if (w === "ja") return laden();
+    for (const c of document.cookie.split(";")) { const n = c.split("=")[0].trim(); if (/^_g(a|id|at|cl)/.test(n)) for (const d of ["", ";domain=" + location.hostname, ";domain=.diehelfer.xyz"]) document.cookie = n + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/" + d; }
+    if (lief) location.reload();
+  };
+  $("statJ").onclick = () => wahl("ja"); $("statN").onclick = () => wahl("nein");
+  knopf.onclick = () => { $("stat").hidden = false; $("statN").focus(); };
+  $("fuss").append(knopf); zeig(); if (stand() === "ja") laden(); else if (stand() !== "nein") $("stat").hidden = false;
+}
 
 const titel = document.title;
 const ansicht = erst => {
